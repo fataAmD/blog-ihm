@@ -1,0 +1,7 @@
+<a class="card" href="{{ include.i.url | relative_url }}">
+  <span class="tag">Interview{% if include.i.numero %} n°{{ include.i.numero }}{% endif %}{% if include.i.pdf and include.i.pdf != "" %} · PDF{% endif %}</span>
+  <h3>{{ include.i.title }}</h3>
+  {% if include.i.interviewe %}<span class="meta">avec {{ include.i.interviewe }}{% if include.i.profil %} · {{ include.i.profil }}{% endif %}</span>{% endif %}
+  {% if include.i.resume %}<p>{{ include.i.resume }}</p>{% endif %}
+  <span class="meta">Par {{ include.i.par }}</span>
+</a>
