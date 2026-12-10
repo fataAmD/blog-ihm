@@ -5,17 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
 <body>
-<header>
-  <div class="wrap top">
+<header class="hero">
+  <div class="wrap">
     <div>
       <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
       <p>{{ site.description }}</p>
     </div>
+    <div class="notes" aria-hidden="true">
+      <div class="note">Interviews</div>
+      <div class="note">Personas</div>
+      <div class="note">Prototypes</div>
+    </div>
   </div>
+</header>
+<div class="navbar">
   <div class="wrap">
     <nav>
       <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="on"{% endif %}>Accueil</a>
@@ -24,7 +31,7 @@
       <a href="{{ '/groupe/' | relative_url }}" {% if page.url contains '/groupe/' %}class="on"{% endif %}>Notre groupe</a>
     </nav>
   </div>
-</header>
+</div>
 
 <main class="wrap">
 {{ content }}
@@ -33,7 +40,7 @@
 <footer>
   <div class="wrap">
     {{ site.title }} · {{ site.data.groupe.nom }} · Sorbonne Université<br>
-    Site fait avec Claude IA
+    <span class="claude">Site fait avec Claude IA</span>
   </div>
 </footer>
 </body>
