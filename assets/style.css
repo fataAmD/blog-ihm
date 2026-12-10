@@ -1,0 +1,63 @@
+:root{color-scheme:light dark;--bg:#fff;--ink:#16181b;--mute:#62666d;--line:#e2e3e6;--soft:#f4f5f7;--acc:#1f4fd1}
+@media (prefers-color-scheme:dark){:root{--bg:#111315;--ink:#e9eaec;--mute:#9a9ea6;--line:#2a2d31;--soft:#1a1d20;--acc:#7da2ff}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,nav,.meta,.tag,.btn,.brand{font-family:"Libre Franklin",system-ui,sans-serif}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,5vw,42px)}
+a{color:var(--acc)}
+img{max-width:100%;height:auto;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+.meta{font-size:14px;color:var(--mute)}
+.tag{font-size:13px;font-weight:600;color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+header{border-bottom:3px solid var(--ink)}
+.top{padding-top:28px;padding-bottom:14px}
+.brand{display:block;font-size:clamp(32px,6vw,48px);font-weight:800;letter-spacing:-.02em;color:var(--ink);text-decoration:none;line-height:1.1}
+.top p{margin:4px 0 0;color:var(--mute);font-size:16px}
+nav{display:flex;flex-wrap:wrap;gap:4px;border-top:1px solid var(--line)}
+nav a{font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;padding:12px 14px;border-bottom:3px solid transparent;margin-bottom:-3px}
+nav a.on,nav a:hover{border-color:var(--acc);color:var(--acc)}
+
+main{padding:32px 0 64px}
+.lead{font-size:19px;max-width:65ch;margin:0 0 32px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.sec h2{font-size:28px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink);text-decoration:none}
+.card:hover{border-color:var(--ink)}
+.card h3{font-size:22px;margin:0}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.empty{border:1px dashed var(--line);border-radius:8px;padding:28px;color:var(--mute);text-align:center;grid-column:1/-1}
+.steps{columns:2 260px;padding-left:22px;margin:0;font-family:"Libre Franklin",sans-serif}
+.steps li{margin-bottom:6px;break-inside:avoid}
+
+.toc{position:sticky;top:0;z-index:2;background:var(--bg);border-top:0;border-bottom:1px solid var(--line);flex-wrap:nowrap;overflow-x:auto;margin-bottom:12px}
+.toc a{flex:none;font-size:14px;padding:10px}
+.etape{padding:36px 0;border-bottom:1px solid var(--line);max-width:780px;scroll-margin-top:50px}
+.etape h2{font-size:28px;display:flex;gap:12px;align-items:baseline}
+.num{color:var(--acc);font-weight:800}
+.texte p{margin:0 0 14px}
+.texte table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}
+.texte td,.texte th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.video{position:relative;aspect-ratio:16/9;margin:16px 0}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px}
+
+.post{max-width:700px;margin:0 auto}
+.post h1{font-size:clamp(32px,5vw,44px)}
+.who{display:inline-block;margin-top:8px;padding:4px 10px;background:var(--soft);border-radius:4px;font:600 14px "Libre Franklin",sans-serif}
+.chap{font-size:20px;font-weight:600;margin:20px 0 26px}
+.pdf{margin:20px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px}
+.post h2{font-size:24px;margin-top:32px}
+.postbar{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-family:"Libre Franklin",sans-serif}
+
+.members{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:24px;margin-top:8px}
+.member{border-top:3px solid var(--ink);padding-top:12px}
+.member h3{font-size:20px;margin:0 0 4px}
+.role{font:600 14px "Libre Franklin",sans-serif;color:var(--acc);margin-bottom:4px}
+.mail{font:14px "Libre Franklin",sans-serif;overflow-wrap:anywhere}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:800 20px "Libre Franklin",sans-serif;margin-bottom:10px;color:var(--mute)}
+
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:14px;font-family:"Libre Franklin",sans-serif}
