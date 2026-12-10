@@ -1,0 +1,21 @@
+# Réglages du blog — vous pouvez changer le titre et le sous-titre ici
+title: "Blog projet IHM"
+description: "Interviews et carnet de bord du groupe"
+lang: fr
+
+collections:
+  interviews:
+    output: true
+    permalink: /interviews/:name/
+  etapes:
+    output: false
+
+defaults:
+  - scope:
+      path: ""
+      type: interviews
+    values:
+      layout: interview
+
+exclude:
+  - README.md

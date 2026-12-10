@@ -1,0 +1,18 @@
+---
+layout: default
+title: Notre groupe
+permalink: /groupe/
+---
+{% assign g = site.data.groupe %}
+<h1>{{ g.nom }}</h1>
+<p class="lead">{{ g.presentation }}</p>
+<div class="members">
+  {% for m in g.membres %}
+  <div class="member">
+    <div class="avatar">{{ m.nom | slice: 0 }}</div>
+    <h3>{{ m.nom }}</h3>
+    {% if m.role != "" %}<div class="role">{{ m.role }}</div>{% endif %}
+    <a class="mail" href="mailto:{{ m.mail }}">{{ m.mail }}</a>
+  </div>
+  {% endfor %}
+</div>

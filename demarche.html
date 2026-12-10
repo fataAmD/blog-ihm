@@ -1,0 +1,23 @@
+---
+layout: default
+title: Notre démarche
+permalink: /demarche/
+---
+{% assign etapes = site.etapes | sort: "ordre" %}
+<h1>Notre démarche</h1>
+<p class="lead">Toutes nos productions, dans l'ordre du processus de conception.</p>
+
+<nav class="toc">
+  {% for e in etapes %}<a href="#{{ e.slug }}">{{ e.title }}</a>{% endfor %}
+</nav>
+
+{% for e in etapes %}
+<section class="etape" id="{{ e.slug }}">
+  <h2><span class="num">{{ forloop.index }}</span>{{ e.title }}</h2>
+  {% if e.seance %}<div class="meta">Séance du {{ e.seance }}</div>{% endif %}
+  <div class="texte">{{ e.content | markdownify }}</div>
+  {% if e.slug == "interviews" %}
+    <ul>{% assign ivs = site.interviews | sort: "numero" %}{% for i in ivs %}<li><a href="{{ i.url | relative_url }}">{{ i.title }}</a>{% if i.pdf and i.pdf != "" %} · <a href="{{ i.pdf | relative_url }}">PDF</a>{% endif %}</li>{% endfor %}</ul>
+  {% endif %}
+</section>
+{% endfor %}

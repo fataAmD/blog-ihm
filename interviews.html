@@ -1,0 +1,12 @@
+---
+layout: default
+title: Interviews
+permalink: /interviews/
+---
+{% assign ivs = site.interviews | sort: "numero" %}
+<div class="sec"><h1>Interviews</h1></div>
+<p class="lead">Des histoires vécues autour d'un événement récent et marquant, avec les questions posées et les réponses enregistrées. Chaque interview est aussi disponible en PDF.</p>
+<div class="grid">
+  {% for i in ivs %}{% include carte-interview.html i=i %}{% endfor %}
+  {% if ivs.size == 0 %}<div class="empty">Aucune interview pour l'instant.</div>{% endif %}
+</div>

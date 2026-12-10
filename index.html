@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{% assign ivs = site.interviews | sort: "numero" %}
+<p class="lead">Bienvenue sur le blog de notre projet IHM. Vous y trouverez les interviews que nous avons menées et toutes les étapes de notre démarche de conception, de l'introspection jusqu'au prototype vidéo.</p>
+
+<div class="sec"><h2>Interviews</h2><a class="meta" href="{{ '/interviews/' | relative_url }}">Toutes les interviews →</a></div>
+<div class="grid">
+  {% for i in ivs limit: 4 %}{% include carte-interview.html i=i %}{% endfor %}
+  {% if ivs.size == 0 %}<div class="empty">Les interviews arrivent bientôt.</div>{% endif %}
+</div>
+
+<div class="sec" style="margin-top:44px"><h2>Notre démarche</h2><a class="meta" href="{{ '/demarche/' | relative_url }}">Voir tout →</a></div>
+<ol class="steps">
+  {% assign etapes = site.etapes | sort: "ordre" %}
+  {% for e in etapes %}<li><a href="{{ '/demarche/' | relative_url }}#{{ e.slug }}">{{ e.title }}</a></li>{% endfor %}
+</ol>
