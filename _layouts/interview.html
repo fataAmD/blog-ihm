@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<article class="post">
+  <span class="tag">Interview{% if page.numero %} n°{{ page.numero }}{% endif %}</span>
+  <h1>{{ page.title }}</h1>
+  <div class="meta">Menée par {{ page.par }}{% if page.date_interview %} · {{ page.date_interview }}{% endif %}</div>
+  {% if page.interviewe %}<span class="who">Avec {{ page.interviewe }}{% if page.profil %} — {{ page.profil }}{% endif %}</span>{% endif %}
+
+  {% if page.pdf and page.pdf != "" %}
+  <p class="pdf"><a class="btn" href="{{ page.pdf | relative_url }}">Télécharger l'interview en PDF</a></p>
+  {% endif %}
+
+  {% if page.resume %}<p class="chap">{{ page.resume }}</p>{% endif %}
+
+  <div class="texte">
+  {{ content }}
+  </div>
+
+  <div class="postbar"><a href="{{ '/interviews/' | relative_url }}">← Toutes les interviews</a></div>
+</article>
