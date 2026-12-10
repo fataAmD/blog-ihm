@@ -19,12 +19,12 @@ img{max-width:100%;height:auto;border-radius:10px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;padding-top:44px;padding-bottom:44px}
 .brand{display:block;font-size:clamp(38px,7vw,68px);font-weight:800;letter-spacing:-.025em;color:var(--ink);text-decoration:none;margin:0}
 .hero p{margin:10px 0 0;font-size:19px;max-width:36ch}
-.notes{position:relative;height:200px}
-.note{position:absolute;width:132px;height:132px;padding:14px;font:600 22px/1.15 "Caveat",cursive;color:var(--ink);box-shadow:0 10px 18px rgba(60,40,0,.18),0 2px 0 rgba(0,0,0,.04);display:flex;align-items:flex-end}
-.note:nth-child(1){background:var(--pink);left:4%;top:16px;transform:rotate(-7deg)}
-.note:nth-child(2){background:var(--sky);left:36%;top:44px;transform:rotate(4deg);z-index:1}
-.note:nth-child(3){background:var(--mint);left:66%;top:6px;transform:rotate(-2deg)}
-@media(max-width:640px){.hero .wrap{grid-template-columns:1fr}.notes{height:150px}.note{width:104px;height:104px;font-size:19px}}
+.notes{position:relative;height:200px;max-width:440px;width:100%;justify-self:end}
+.note{position:absolute;width:34%;aspect-ratio:1;padding:12px;font:600 22px/1.15 "Caveat",cursive;color:var(--ink);box-shadow:0 10px 18px rgba(60,40,0,.18),0 2px 0 rgba(0,0,0,.04);display:flex;align-items:flex-start}
+.note:nth-child(1){background:var(--pink);left:0;top:18px;transform:rotate(-7deg)}
+.note:nth-child(2){background:var(--sky);left:33%;top:52px;transform:rotate(4deg)}
+.note:nth-child(3){background:var(--mint);left:66%;top:4px;transform:rotate(-3deg)}
+@media(max-width:640px){.hero .wrap{grid-template-columns:1fr}.notes{height:150px}.note{font-size:18px}}
 
 /* Navigation */
 .navbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -93,3 +93,19 @@ main{padding:44px 0 72px}
 
 footer{background:var(--ink);color:#d9d8e0;padding:28px 0 36px;font-size:14px}
 footer .claude{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;background:var(--sun);color:var(--ink);font-weight:600}
+
+/* Bouton de thème */
+.navbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.theme{font:600 14px "Inter",sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.theme:hover{border-color:var(--ink)}
+
+/* Thème blanc : sobre, sans couleurs de fond */
+html[data-theme=blanc]{--sun:#f1f1f4;--pink:#f1f1f4;--sky:#f1f1f4;--mint:#f1f1f4;--t1:#fff;--t2:#fff;--t3:#fff;--t4:#fff}
+html[data-theme=blanc] .hero{background:#fff;border-bottom:1px solid var(--line)}
+html[data-theme=blanc] .notes{display:none}
+html[data-theme=blanc] .hero .wrap{grid-template-columns:1fr}
+html[data-theme=blanc] .card,html[data-theme=blanc] .member,html[data-theme=blanc] .chap{border:1px solid var(--line)}
+html[data-theme=blanc] nav a:hover,html[data-theme=blanc] .toc a:hover{background:#f1f1f4}
+html[data-theme=blanc] .num,html[data-theme=blanc] .steps a::before,html[data-theme=blanc] .avatar{background:var(--ink)!important;color:#fff;transform:none!important}
+html[data-theme=blanc] footer{background:#fff;color:var(--mute);border-top:1px solid var(--line)}
+html[data-theme=blanc] footer .claude{background:#f1f1f4}
