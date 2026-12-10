@@ -1,0 +1,20 @@
+# Présentation du groupe — modifiez ce fichier pour changer les noms, rôles et mails
+nom: "Notre groupe"
+presentation: >
+  Notre groupe de quatre, à Sorbonne Université. Ce blog rassemble
+  toutes les étapes de notre projet IHM : interviews, observations,
+  personas, brainstorming et prototypes.
+
+membres:
+  - nom: "Fatoumata Diallo"
+    role: ""
+    mail: "fatoumata.diallo.3@etu.sorbonne-universite.fr"
+  - nom: "Diyana Saandi"
+    role: ""
+    mail: "diyana.saandi@etu.sorbonne-universite.fr"
+  - nom: "Gaelle Mardikian"
+    role: ""
+    mail: "Gaelle.Mardikian@etu.sorbonne-universite.fr"
+  - nom: "Marita El Hajj"
+    role: ""
+    mail: "Marita.Hajj@etu.sorbonne-universite.fr"
