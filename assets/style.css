@@ -1,63 +1,95 @@
-:root{color-scheme:light dark;--bg:#fff;--ink:#16181b;--mute:#62666d;--line:#e2e3e6;--soft:#f4f5f7;--acc:#1f4fd1}
-@media (prefers-color-scheme:dark){:root{--bg:#111315;--ink:#e9eaec;--mute:#9a9ea6;--line:#2a2d31;--soft:#1a1d20;--acc:#7da2ff}}
+/* Thème clair « post-it » : jaune, rose, bleu, vert sur fond blanc */
+:root{color-scheme:light;--bg:#fff;--ink:#1c1b22;--mute:#5d5b66;--line:#e7e5ee;--sun:#ffd84d;--pink:#ff9fb4;--sky:#8fd0ff;--mint:#9fe3ae;--peach:#ffc38a;--acc:#2546d6;
+  --t1:#fff6cf;--t2:#ffe6ec;--t3:#e3f3ff;--t4:#e6f8ea}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
-h1,h2,h3,nav,.meta,.tag,.btn,.brand{font-family:"Libre Franklin",system-ui,sans-serif}
-h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0 0 .4em}
-h1{font-size:clamp(30px,5vw,42px)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Inter",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Outfit",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em;font-weight:700}
+h1{font-size:clamp(32px,5vw,46px)}
 a{color:var(--acc)}
-img{max-width:100%;height:auto;border-radius:6px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+img{max-width:100%;height:auto;border-radius:10px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
 .meta{font-size:14px;color:var(--mute)}
-.tag{font-size:13px;font-weight:600;color:var(--acc)}
+.tag{font-size:13px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.7);padding:2px 10px;border-radius:999px;align-self:flex-start}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 
-header{border-bottom:3px solid var(--ink)}
-.top{padding-top:28px;padding-bottom:14px}
-.brand{display:block;font-size:clamp(32px,6vw,48px);font-weight:800;letter-spacing:-.02em;color:var(--ink);text-decoration:none;line-height:1.1}
-.top p{margin:4px 0 0;color:var(--mute);font-size:16px}
-nav{display:flex;flex-wrap:wrap;gap:4px;border-top:1px solid var(--line)}
-nav a{font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;padding:12px 14px;border-bottom:3px solid transparent;margin-bottom:-3px}
-nav a.on,nav a:hover{border-color:var(--acc);color:var(--acc)}
+/* En-tête : bandeau jaune + post-it */
+.hero{background:var(--sun);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;padding-top:44px;padding-bottom:44px}
+.brand{display:block;font-size:clamp(38px,7vw,68px);font-weight:800;letter-spacing:-.025em;color:var(--ink);text-decoration:none;margin:0}
+.hero p{margin:10px 0 0;font-size:19px;max-width:36ch}
+.notes{position:relative;height:200px}
+.note{position:absolute;width:132px;height:132px;padding:14px;font:600 22px/1.15 "Caveat",cursive;color:var(--ink);box-shadow:0 10px 18px rgba(60,40,0,.18),0 2px 0 rgba(0,0,0,.04);display:flex;align-items:flex-end}
+.note:nth-child(1){background:var(--pink);left:4%;top:16px;transform:rotate(-7deg)}
+.note:nth-child(2){background:var(--sky);left:36%;top:44px;transform:rotate(4deg);z-index:1}
+.note:nth-child(3){background:var(--mint);left:66%;top:6px;transform:rotate(-2deg)}
+@media(max-width:640px){.hero .wrap{grid-template-columns:1fr}.notes{height:150px}.note{width:104px;height:104px;font-size:19px}}
 
-main{padding:32px 0 64px}
-.lead{font-size:19px;max-width:65ch;margin:0 0 32px}
-.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 16px}
-.sec h2{font-size:28px;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
-.card{border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink);text-decoration:none}
-.card:hover{border-color:var(--ink)}
-.card h3{font-size:22px;margin:0}
+/* Navigation */
+.navbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0}
+nav a{font:600 15px "Inter",sans-serif;color:var(--ink);text-decoration:none;padding:9px 16px;border-radius:999px}
+nav a:hover{background:var(--t1)}
+nav a.on{background:var(--ink);color:#fff}
+
+main{padding:44px 0 72px}
+.lead{font-size:19px;max-width:62ch;margin:0 0 36px;color:var(--mute)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+.sec h2{font-size:30px;margin:0}
+
+/* Cartes d'interviews, teintes post-it */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
+.card{background:var(--t1);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px;color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.grid .card:nth-child(4n+2){background:var(--t2)}.grid .card:nth-child(4n+3){background:var(--t3)}.grid .card:nth-child(4n+4){background:var(--t4)}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(28,27,34,.1)}
+.card h3{font-size:23px;margin:0}
 .card p{margin:0;color:var(--mute);font-size:16px}
-.empty{border:1px dashed var(--line);border-radius:8px;padding:28px;color:var(--mute);text-align:center;grid-column:1/-1}
-.steps{columns:2 260px;padding-left:22px;margin:0;font-family:"Libre Franklin",sans-serif}
-.steps li{margin-bottom:6px;break-inside:avoid}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:32px;color:var(--mute);text-align:center;grid-column:1/-1}
 
-.toc{position:sticky;top:0;z-index:2;background:var(--bg);border-top:0;border-bottom:1px solid var(--line);flex-wrap:nowrap;overflow-x:auto;margin-bottom:12px}
-.toc a{flex:none;font-size:14px;padding:10px}
-.etape{padding:36px 0;border-bottom:1px solid var(--line);max-width:780px;scroll-margin-top:50px}
-.etape h2{font-size:28px;display:flex;gap:12px;align-items:baseline}
-.num{color:var(--acc);font-weight:800}
+/* Liste des étapes en accueil */
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;counter-reset:s}
+.steps li{counter-increment:s}
+.steps a{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600}
+.steps a:hover{border-color:var(--ink)}
+.steps a::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 15px "Outfit",sans-serif;background:var(--sun)}
+.steps li:nth-child(4n+2) a::before{background:var(--pink)}.steps li:nth-child(4n+3) a::before{background:var(--sky)}.steps li:nth-child(4n+4) a::before{background:var(--mint)}
+
+/* Page démarche */
+.toc{display:flex;gap:6px;overflow-x:auto;padding:4px 0 16px;scrollbar-width:thin}
+.toc a{flex:none;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;background:#f3f2f7;color:var(--ink);text-decoration:none}
+.toc a:hover{background:var(--t1)}
+.etape{padding:40px 0;border-bottom:1px solid var(--line);max-width:800px;scroll-margin-top:70px}
+.etape h2{font-size:30px;display:flex;gap:14px;align-items:center}
+.num{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--sun);transform:rotate(-4deg)}
+.etape:nth-of-type(4n+2) .num{background:var(--pink);transform:rotate(3deg)}.etape:nth-of-type(4n+3) .num{background:var(--sky)}.etape:nth-of-type(4n+4) .num{background:var(--mint);transform:rotate(-2deg)}
 .texte p{margin:0 0 14px}
 .texte table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}
 .texte td,.texte th{border:1px solid var(--line);padding:6px 10px;text-align:left}
 .video{position:relative;aspect-ratio:16/9;margin:16px 0}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}
 
-.post{max-width:700px;margin:0 auto}
-.post h1{font-size:clamp(32px,5vw,44px)}
-.who{display:inline-block;margin-top:8px;padding:4px 10px;background:var(--soft);border-radius:4px;font:600 14px "Libre Franklin",sans-serif}
-.chap{font-size:20px;font-weight:600;margin:20px 0 26px}
-.pdf{margin:20px 0 0}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px}
-.post h2{font-size:24px;margin-top:32px}
-.postbar{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-family:"Libre Franklin",sans-serif}
+/* Page interview */
+.post{max-width:720px;margin:0 auto}
+.post h1{font-size:clamp(34px,5vw,48px);margin-top:10px}
+.who{display:inline-block;margin-top:10px;padding:6px 14px;background:var(--t3);border-radius:999px;font-weight:600;font-size:14px}
+.chap{font-size:21px;font-weight:500;margin:24px 0 28px;padding:20px 22px;background:var(--t1);border-radius:14px}
+.pdf{margin:22px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.btn:hover{background:var(--acc)}
+.post h2{font-size:26px;margin-top:36px}
+.texte strong{display:inline-block;margin-top:10px}
+.postbar{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-weight:600}
 
-.members{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:24px;margin-top:8px}
-.member{border-top:3px solid var(--ink);padding-top:12px}
-.member h3{font-size:20px;margin:0 0 4px}
-.role{font:600 14px "Libre Franklin",sans-serif;color:var(--acc);margin-bottom:4px}
-.mail{font:14px "Libre Franklin",sans-serif;overflow-wrap:anywhere}
-.avatar{width:56px;height:56px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:800 20px "Libre Franklin",sans-serif;margin-bottom:10px;color:var(--mute)}
+/* Page groupe */
+.members{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px;margin-top:8px}
+.member{background:var(--t1);border-radius:16px;padding:22px}
+.member:nth-child(4n+2){background:var(--t2)}.member:nth-child(4n+3){background:var(--t3)}.member:nth-child(4n+4){background:var(--t4)}
+.member h3{font-size:21px;margin:0 0 4px}
+.role{font-weight:600;font-size:14px;color:var(--acc);margin-bottom:4px}
+.mail{font-size:14px;overflow-wrap:anywhere}
+.avatar{width:60px;height:60px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font:700 24px "Outfit",sans-serif;margin-bottom:14px;color:var(--ink)}
+.member:nth-child(4n+2) .avatar{background:var(--pink)}.member:nth-child(4n+3) .avatar{background:var(--sky)}.member:nth-child(4n+4) .avatar{background:var(--mint)}
 
-footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:14px;font-family:"Libre Franklin",sans-serif}
+footer{background:var(--ink);color:#d9d8e0;padding:28px 0 36px;font-size:14px}
+footer .claude{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;background:var(--sun);color:var(--ink);font-weight:600}
