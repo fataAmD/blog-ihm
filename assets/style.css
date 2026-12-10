@@ -33,7 +33,7 @@ nav a{font:600 15px "Inter",sans-serif;color:var(--ink);text-decoration:none;pad
 nav a:hover{background:var(--t1)}
 nav a.on{background:var(--ink);color:#fff}
 
-main{padding:44px 0 72px}
+main.wrap{padding-top:44px;padding-bottom:72px}
 .lead{font-size:19px;max-width:62ch;margin:0 0 36px;color:var(--mute)}
 .sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 18px}
 .sec h2{font-size:30px;margin:0}
