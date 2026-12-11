@@ -3,7 +3,11 @@ title: "Introspection"
 ordre: 1
 seance: "10 décembre"
 ---
-Nos propres expériences en lien avec le thème choisi.
+## Notre thème
+
+Nous avons choisi de travailler sur **l'usage des outils de coopération** (visioconférence, Drive, etc.) **dans la gestion de projet au sein des associations**.
+
+## Nos propres expériences
 
 *À compléter.*
 
